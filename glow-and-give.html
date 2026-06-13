@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Glow & Give 🌸 by Londyn</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --magenta: #C2185B;
+    --rose: #E91E8C;
+    --blush: #FCE4EC;
+    --soft-pink: #F8BBD0;
+    --deep-rose: #880E4F;
+    --warm-red: #B71C1C;
+    --gold: #F9A825;
+    --forest: #2E7D32;
+    --purple: #6A1B9A;
+    --blue: #1565C0;
+    --text-dark: #2D1B2E;
+    --text-mid: #6B3A5E;
+    --text-light: #9E6B8A;
+    --card-bg: #FFFFFF;
+    --page-bg: #FFF5F8;
+    --border: #F3C6D8;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--page-bg);
+    color: var(--text-dark);
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #C2185B 0%, #E91E8C 50%, #F06292 100%);
+    color: white;
+    padding: 20px 16px 16px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(194,24,91,0.3);
+  }
+  .header-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 4px;
+  }
+  .header-title {
+    font-size: 28px;
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+  .header-handle {
+    font-size: 11px;
+    opacity: 0.85;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.2);
+    margin-top: 14px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .stat-item {
+    background: rgba(255,255,255,0.15);
+    padding: 10px 4px;
+    text-align: center;
+  }
+  .stat-number {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-top: 2px;
+  }
+
+  /* NAV */
+  .nav-scroll {
+    overflow-x: auto;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav-scroll::-webkit-scrollbar { display: none; }
+  .nav-tabs {
+    display: flex;
+    padding: 0 8px;
+    min-width: max-content;
+  }
+  .nav-tab {
+    padding: 12px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-light);
+    border: none;
+    background: none;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .nav-tab.active {
+    color: var(--magenta);
+    border-bottom-color: var(--magenta);
+    font-weight: 600;
+  }
+
+  /* CONTENT */
+  .content {
+    padding: 16px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* CARDS */
+  .card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 8px rgba(194,24,91,0.08);
+    border: 1px solid var(--border);
+  }
+  .card-title {
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--magenta);
+    margin-bottom: 14px;
+  }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--magenta);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  /* MISSION CARD */
+  .mission-card {
+    background: linear-gradient(135deg, #880E4F, #C2185B);
+    color: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 14px;
+  }
+  .mission-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 10px;
+  }
+  .mission-text {
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.6;
+    opacity: 0.95;
+  }
+  .mission-verse {
+    font-size: 12px;
+    opacity: 0.75;
+    margin-top: 10px;
+    font-weight: 600;
+  }
+
+  /* STATS GRID */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat-card {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 6px rgba(194,24,91,0.06);
+  }
+  .stat-card .big-num {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .stat-card .big-num.pink { color: var(--magenta); }
+  .stat-card .big-num.purple { color: var(--purple); }
+  .stat-card .big-num.blue { color: var(--blue); }
+  .stat-card .big-num.green { color: var(--forest); }
+  .stat-card .stat-name {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+
+  /* INFO BANNERS */
+  .info-banner {
+    background: white;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+  }
+  .info-banner .banner-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 6px;
+  }
+  .info-banner .banner-text {
+    font-style: italic;
+    color: var(--text-mid);
+    font-size: 14px;
+  }
+
+  /* TWO WINGS */
+  .two-wings {
+    text-align: center;
+    padding: 20px 16px;
+    background: white;
+    border-radius: 16px;
+    border: 2px dashed var(--soft-pink);
+    margin-bottom: 14px;
+  }
+  .two-wings .flower { font-size: 28px; margin-bottom: 8px; }
+  .two-wings h3 {
+    font-style: italic;
+    font-size: 18px;
+    color: var(--magenta);
+    margin-bottom: 12px;
+  }
+  .wing-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+    text-align: left;
+  }
+  .wing-desc {
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  /* WING DETAIL CARDS */
+  .wing-card {
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .wing-card.wrapped {
+    background: linear-gradient(135deg, #880E4F, #C2185B);
+    color: white;
+  }
+  .wing-card.skin-deep {
+    background: linear-gradient(135deg, #6A0572, #A0277F);
+    color: white;
+  }
+  .wing-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .wing-card p { font-size: 13px; opacity: 0.9; line-height: 1.5; }
+
+  /* FORMS */
+  .form-group { margin-bottom: 12px; }
+  .form-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    display: block;
+  }
+  input[type="text"], input[type="number"], textarea, select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    background: var(--blush);
+    color: var(--text-dark);
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--magenta);
+    background: white;
+  }
+  textarea { min-height: 80px; resize: vertical; }
+  select { appearance: none; cursor: pointer; }
+
+  .btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--magenta), var(--rose));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:active { opacity: 0.85; }
+
+  .btn-secondary {
+    padding: 8px 16px;
+    background: white;
+    color: var(--magenta);
+    border: 1.5px solid var(--magenta);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* CHECKBOXES */
+  .check-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--blush);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text-dark);
+  }
+  .check-item input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--magenta);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* KIT LOG ENTRIES */
+  .log-entry {
+    background: var(--blush);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--magenta);
+  }
+  .log-entry h5 { font-size: 14px; font-weight: 600; color: var(--text-dark); }
+  .log-entry p { font-size: 12px; color: var(--text-mid); margin-top: 3px; }
+  .log-entry .entry-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .tag.pink { background: var(--soft-pink); color: var(--deep-rose); }
+  .tag.green { background: #C8E6C9; color: #1B5E20; }
+  .tag.purple { background: #E1BEE7; color: #4A148C; }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 24px 16px;
+    color: var(--text-light);
+    font-style: italic;
+    font-size: 14px;
+  }
+
+  /* SEASON CARDS */
+  .season-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .season-card {
+    border-radius: 14px;
+    padding: 20px 12px;
+    text-align: center;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .season-card .season-icon { font-size: 28px; margin-bottom: 6px; }
+  .season-card .season-sub { font-size: 11px; opacity: 0.85; margin-top: 4px; }
+  .season-spring { background: linear-gradient(135deg, #B71C1C, #D32F2F); }
+  .season-summer { background: linear-gradient(135deg, #E65100, #F57C00); }
+  .season-fall { background: linear-gradient(135deg, #4E342E, #6D4C41); }
+  .season-winter { background: linear-gradient(135deg, #283593, #3949AB); }
+
+  /* DRIVE ENTRIES */
+  .drive-entry {
+    background: var(--blush);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--rose);
+  }
+
+  /* CONTENT TABS */
+  .sub-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .sub-tab {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: white;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-mid);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .sub-tab.active {
+    background: var(--magenta);
+    color: white;
+    border-color: var(--magenta);
+  }
+
+  /* STORY */
+  .story-entry {
+    background: var(--blush);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-left: 3px solid #880E4F;
+  }
+  .story-text { font-style: italic; font-size: 14px; color: var(--text-dark); line-height: 1.5; }
+  .story-meta { font-size: 11px; color: var(--text-light); margin-top: 6px; }
+
+  /* SHARE */
+  .share-card {
+    background: linear-gradient(135deg, #FCE4EC, #F8BBD0);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 14px;
+    border: 1px solid var(--soft-pink);
+  }
+  .share-card h3 { color: var(--deep-rose); font-size: 18px; margin-bottom: 8px; }
+  .share-card p { color: var(--text-mid); font-size: 13px; line-height: 1.5; }
+  .share-url {
+    background: white;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--magenta);
+    margin-top: 12px;
+    font-weight: 500;
+    word-break: break-all;
+  }
+
+  /* FOOTER */
+  .app-footer {
+    text-align: center;
+    padding: 24px 16px 8px;
+    color: var(--text-light);
+    font-size: 12px;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .delete-btn {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 16px;
+    cursor: pointer;
+    float: right;
+    padding: 2px 6px;
+  }
+  .delete-btn:hover { color: #B71C1C; }
+
+  .input-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .thank-you-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--text-mid);
+  }
+  .thank-you-row input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--magenta);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">Passion Project · Summer 2026</div>
+  <div class="header-title">Glow &amp; Give 🌸</div>
+  <div class="header-handle">@GlowAndGiveByLondyn · Skin Deep with Londyn</div>
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-number" id="hdr-kits">0</div>
+      <div class="stat-label">Kits Built</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="hdr-girls">0</div>
+      <div class="stat-label">Girls Served</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="hdr-donations">0</div>
+      <div class="stat-label">Donations</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="hdr-drives">0</div>
+      <div class="stat-label">Drives</div>
+    </div>
+  </div>
+</div>
+
+<div class="nav-scroll">
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showTab('home')">🌸 Home</button>
+    <button class="nav-tab" onclick="showTab('kits')">🎀 Kits</button>
+    <button class="nav-tab" onclick="showTab('donations')">💝 Donations</button>
+    <button class="nav-tab" onclick="showTab('drives')">📋 Drives</button>
+    <button class="nav-tab" onclick="showTab('content')">✍🏾 Content</button>
+    <button class="nav-tab" onclick="showTab('stories')">❤️ Stories</button>
+    <button class="nav-tab" onclick="showTab('share')">🔗 Share</button>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- HOME TAB -->
+  <div id="tab-home" class="tab-panel active">
+    <div class="mission-card">
+      <div class="mission-label">Your Mission</div>
+      <div class="mission-text">"Each of you should use whatever gift you have received to serve others, as faithful stewards of God's grace in its various forms."</div>
+      <div class="mission-verse">1 Peter 4:10</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="big-num pink" id="home-kits">0</div>
+        <div class="stat-name">🎀 Kits Built</div>
+      </div>
+      <div class="stat-card">
+        <div class="big-num purple" id="home-girls">0</div>
+        <div class="stat-name">💕 Girls Served</div>
+      </div>
+      <div class="stat-card">
+        <div class="big-num blue" id="home-products">0</div>
+        <div class="stat-name">🧴 Products Donated</div>
+      </div>
+      <div class="stat-card">
+        <div class="big-num green" id="home-money">$0</div>
+        <div class="stat-name">💰 Money Raised</div>
+      </div>
+    </div>
+
+    <div class="info-banner" id="upcoming-drive-banner">
+      <div class="banner-label">📅 Upcoming Drive</div>
+      <div class="banner-text" id="upcoming-drive-text">No drives planned yet. Go to 📋 Drives to add one!</div>
+    </div>
+
+    <div class="info-banner" id="content-due-banner">
+      <div class="banner-label">✍🏾 Content Due Soon</div>
+      <div class="banner-text" id="content-due-text">No content scheduled yet.</div>
+    </div>
+
+    <div class="two-wings">
+      <div class="flower">🌸</div>
+      <h3>Two Wings. One Purpose.</h3>
+      <div class="wing-row">
+        <span>🎀</span>
+        <div class="wing-desc"><strong>Wrapped in Love</strong> — Skincare packages for girls who deserve to feel seen</div>
+      </div>
+      <div class="wing-row">
+        <span>🔬</span>
+        <div class="wing-desc"><strong>Skin Deep with Londyn</strong> — Science, ingredients, and skin education</div>
+      </div>
+    </div>
+
+    <div class="wing-card wrapped">
+      <h4>🎀 Wrapped in Love</h4>
+      <p>Londyn personally assembles skincare and hygiene packages and delivers them to girls in shelters, foster care, and underserved communities. Every package includes products she chose, a simple skincare routine she wrote, and a handwritten care card with a Bible verse — because every single girl deserves to feel wrapped in love.</p>
+    </div>
+
+    <div class="wing-card skin-deep">
+      <h4>🔬 Skin Deep with Londyn</h4>
+      <p>A skincare education blog where Londyn breaks down ingredients, explores melanin-rich skin science, and shares what she is learning on her path toward medicine. Real information, in her own words, for girls who deserve to understand their skin.</p>
+    </div>
+
+    <div class="app-footer">
+      Glow &amp; Give by Londyn 🌸 · Skin Deep with Londyn<br>
+      @GLOWANDGIVEBYLONDYN · SUMMER 2026 · BUILT WITH PURPOSE 💕
+    </div>
+  </div>
+
+  <!-- KITS TAB -->
+  <div id="tab-kits" class="tab-panel">
+    <div class="card">
+      <div class="section-label">🎀 Kit Tracker</div>
+      <div class="card-title">Log a New Kit Delivery</div>
+
+      <div class="form-group">
+        <label class="form-label">Organization or who received this kit?</label>
+        <input type="text" id="kit-org" placeholder="Organization or recipient...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Number of girls served</label>
+        <input type="number" id="kit-girls" placeholder="0" min="0">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Date</label>
+        <input type="text" id="kit-date" placeholder="e.g. June 15, 2026">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">What was inside? Check all that apply:</label>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" class="kit-item" value="Cleanser"> Cleanser</label>
+          <label class="check-item"><input type="checkbox" class="kit-item" value="Moisturizer"> Moisturizer</label>
+          <label class="check-item"><input type="checkbox" class="kit-item" value="SPF"> SPF</label>
+          <label class="check-item"><input type="checkbox" class="kit-item" value="Lip Balm"> Lip Balm</label>
+          <label class="check-item"><input type="checkbox" class="kit-item" value="Body Lotion"> Body Lotion</label>
+          <label class="check-item"><input type="checkbox" class="kit-item" value="Hygiene Essentials"> Hygiene Essentials</label>
+          <label class="check-item"><input type="checkbox" class="kit-item" value="Care Card"> Care Card</label>
+          <label class="check-item"><input type="checkbox" class="kit-item" value="Routine Card"> Routine Card</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">+ Add Anything Else That Was Inside:</label>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="kit-extra" placeholder="e.g. Face mask, hair ties...">
+          <button class="btn-secondary" onclick="addKitExtra()">Add</button>
+        </div>
+        <div id="kit-extras-list" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Notes about this delivery</label>
+        <textarea id="kit-notes" placeholder="Any notes about this delivery..."></textarea>
+      </div>
+
+      <button class="btn-primary" onclick="logKit()">+ Log Kit Delivery</button>
+    </div>
+
+    <div id="kits-list">
+      <div class="empty-state">No kits logged yet. Every package starts here. 💕</div>
+    </div>
+  </div>
+
+  <!-- DONATIONS TAB -->
+  <div id="tab-donations" class="tab-panel">
+    <div class="card">
+      <div class="section-label">💝 Donation Tracker</div>
+      <div class="card-title">Log a Donation</div>
+
+      <div class="form-group">
+        <label class="form-label">Donor name or organization</label>
+        <input type="text" id="don-donor" placeholder="Donor name or organization...">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Type of donation</label>
+        <select id="don-type">
+          <option value="">Type of donation...</option>
+          <option>Products</option>
+          <option>Money</option>
+          <option>Both</option>
+          <option>Supplies</option>
+          <option>Volunteer Time</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Products donated</label>
+        <input type="text" id="don-products" placeholder="e.g. 5 cleansers, 3 lip balms...">
+      </div>
+      <div class="input-row">
+        <div class="form-group">
+          <label class="form-label">Money amount ($)</label>
+          <input type="number" id="don-money" placeholder="0" min="0">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input type="text" id="don-date" placeholder="e.g. June 15">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <textarea id="don-notes" placeholder="Any notes..." style="min-height:60px;"></textarea>
+      </div>
+      <div class="thank-you-row">
+        <input type="checkbox" id="don-thankyou">
+        <label for="don-thankyou">Thank you sent ✓</label>
+      </div>
+      <button class="btn-primary" style="margin-top:12px;" onclick="logDonation()">+ Log Donation</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="big-num blue" id="don-products-count">0</div>
+        <div class="stat-name">🧴 Products Donated</div>
+      </div>
+      <div class="stat-card">
+        <div class="big-num green" id="don-money-total">$0</div>
+        <div class="stat-name">💰 Money Raised</div>
+      </div>
+    </div>
+
+    <div id="donations-list">
+      <div class="empty-state">No donations logged yet. Every gift matters. 💕</div>
+    </div>
+  </div>
+
+  <!-- DRIVES TAB -->
+  <div id="tab-drives" class="tab-panel">
+    <div class="season-grid">
+      <div class="season-card season-spring">
+        <div class="season-icon">🌸</div>
+        <div>Spring</div>
+        <div class="season-sub">Fresh Start</div>
+      </div>
+      <div class="season-card season-summer">
+        <div class="season-icon">☀️</div>
+        <div>Summer</div>
+        <div class="season-sub">Glow All Summer</div>
+      </div>
+      <div class="season-card season-fall">
+        <div class="season-icon">🍂</div>
+        <div>Fall</div>
+        <div class="season-sub">Back to School</div>
+      </div>
+      <div class="season-card season-winter">
+        <div class="season-icon">❄️</div>
+        <div>Winter</div>
+        <div class="season-sub">Wrapped in Love</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-label">📋 Drive Planner</div>
+      <div class="card-title">Plan a New Drive</div>
+
+      <div class="form-group">
+        <label class="form-label">Season</label>
+        <select id="drive-season">
+          <option value="">Select season...</option>
+          <option>🌸 Spring – Fresh Start</option>
+          <option>☀️ Summer – Glow All Summer</option>
+          <option>🍂 Fall – Back to School</option>
+          <option>❄️ Winter – Wrapped in Love</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Drive name</label>
+        <input type="text" id="drive-name" placeholder="e.g. Back to School Kit Drive 2026">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Partner organization</label>
+        <input type="text" id="drive-partner" placeholder="Partner organization...">
+      </div>
+      <div class="input-row">
+        <div class="form-group">
+          <label class="form-label">Kit goal</label>
+          <input type="number" id="drive-goal" placeholder="How many kits?">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Target date</label>
+          <input type="text" id="drive-date" placeholder="e.g. July 2026">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">What do you need?</label>
+        <textarea id="drive-needs" placeholder="Products, supplies, volunteers..."></textarea>
+      </div>
+      <button class="btn-primary" onclick="logDrive()">+ Add Drive</button>
+    </div>
+
+    <div id="drives-list">
+      <div class="empty-state">No drives planned yet. Go to 📋 Drives to add one!</div>
+    </div>
+  </div>
+
+  <!-- CONTENT TAB -->
+  <div id="tab-content" class="tab-panel">
+    <div class="card">
+      <div class="section-label">✍🏾 Content Planner</div>
+      <div class="sub-tabs">
+        <button class="sub-tab active" onclick="showSubTab('instagram')">📸 Instagram</button>
+        <button class="sub-tab" onclick="showSubTab('blog')">✍🏾 Skin Deep Blog</button>
+      </div>
+
+      <div id="sub-instagram">
+        <div class="section-label">New Instagram Post</div>
+        <div class="form-group">
+          <label class="form-label">Post topic or title</label>
+          <input type="text" id="ig-topic" placeholder="Post topic or title...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Caption or content notes</label>
+          <textarea id="ig-caption" placeholder="Caption or content notes..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select id="ig-status">
+            <option>Planned</option>
+            <option>In Progress</option>
+            <option>Ready to Post</option>
+            <option>Posted</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Hashtags or keywords</label>
+          <input type="text" id="ig-hashtags" placeholder="Hashtags or keywords...">
+        </div>
+        <button class="btn-primary" onclick="logContent('instagram')">+ Add to Planner</button>
+      </div>
+
+      <div id="sub-blog" style="display:none;">
+        <div class="section-label">New Blog Post</div>
+        <div class="form-group">
+          <label class="form-label">Article title</label>
+          <input type="text" id="blog-title" placeholder="Article title...">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Topic / angle</label>
+          <textarea id="blog-topic" placeholder="What are you writing about?"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select id="blog-status">
+            <option>Planned</option>
+            <option>Drafting</option>
+            <option>Reviewing</option>
+            <option>Published</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Due date</label>
+          <input type="text" id="blog-date" placeholder="e.g. June 20, 2026">
+        </div>
+        <button class="btn-primary" onclick="logContent('blog')">+ Add to Planner</button>
+      </div>
+    </div>
+
+    <div id="content-list">
+      <div class="empty-state">No content scheduled yet. Your voice matters. 💕</div>
+    </div>
+  </div>
+
+  <!-- STORIES TAB -->
+  <div id="tab-stories" class="tab-panel">
+    <div class="card">
+      <div class="section-label" style="font-style:italic; font-size:16px; color:var(--deep-rose);">❤️ Impact Stories</div>
+      <div style="background:var(--blush); border-radius:10px; padding:14px; margin-bottom:16px; font-size:13px; color:var(--text-mid); line-height:1.6; text-align:center;">
+        These are the moments that matter. One sentence about a girl you served or a delivery that moved you. No names — just the human impact. These stories will write your college essay.
+      </div>
+
+      <div class="section-label">Add a Story Moment</div>
+      <div class="form-group">
+        <textarea id="story-text" placeholder='"A girl at the shelter said it was the first time anyone gave her something just for her."'></textarea>
+      </div>
+      <div class="form-group">
+        <input type="text" id="story-drive" placeholder="Which drive or delivery was this?">
+      </div>
+      <div class="form-group">
+        <input type="text" id="story-date" placeholder="Date or timeframe...">
+      </div>
+      <button class="btn-primary" onclick="logStory()">+ Save This Moment</button>
+    </div>
+
+    <div id="stories-list">
+      <div class="empty-state">No stories yet. The first one is coming. 💕</div>
+    </div>
+  </div>
+
+  <!-- SHARE TAB -->
+  <div id="tab-share" class="tab-panel">
+
+    <!-- Hero passion project card -->
+    <div style="background:linear-gradient(135deg,#C2185B,#E91E8C,#F06292);border-radius:18px;padding:28px 20px;text-align:center;color:white;margin-bottom:14px;">
+      <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;opacity:0.85;margin-bottom:8px;">A Passion Project By</div>
+      <div style="font-size:30px;font-style:italic;font-weight:700;">Glow &amp; Give 🌸</div>
+      <div style="font-style:italic;font-size:15px;opacity:0.9;margin-top:4px;">by Londyn</div>
+      <div style="font-size:13px;opacity:0.85;margin-top:10px;line-height:1.6;">Skin love, science curiosity, and every girl deserves to feel wrapped in love.</div>
+    </div>
+
+    <!-- Wrapped in Love wing -->
+    <div style="background:linear-gradient(135deg,#880E4F,#C2185B);border-radius:14px;padding:16px;margin-bottom:10px;color:white;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <span style="font-size:24px;">🎀</span>
+        <div>
+          <div style="font-weight:700;font-size:16px;">Wrapped in Love</div>
+          <div style="font-size:12px;opacity:0.85;">Skincare packages for girls who deserve to feel seen</div>
+        </div>
+      </div>
+      <p style="font-size:13px;opacity:0.9;line-height:1.6;">Londyn personally assembles skincare and hygiene packages and delivers them to girls in shelters, foster care, and underserved communities. Every package includes products she chose, a simple skincare routine she wrote, and a handwritten care card with a Bible verse — because every single girl deserves to feel wrapped in love.</p>
+    </div>
+
+    <!-- Skin Deep wing -->
+    <div style="background:linear-gradient(135deg,#6A0572,#A0277F);border-radius:14px;padding:16px;margin-bottom:14px;color:white;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <span style="font-size:24px;">🔬</span>
+        <div>
+          <div style="font-weight:700;font-size:16px;">Skin Deep with Londyn</div>
+          <div style="font-size:12px;opacity:0.85;">Science, ingredients, and skin education</div>
+        </div>
+      </div>
+      <p style="font-size:13px;opacity:0.9;line-height:1.6;">A skincare education blog where Londyn breaks down ingredients, explores melanin-rich skin science, and shares what she is learning on her path toward medicine. Real information, in her own words, for girls who deserve to understand their skin.</p>
+    </div>
+
+    <!-- Want to Support -->
+    <div style="border:2px dashed var(--soft-pink);border-radius:16px;padding:22px 18px;text-align:center;margin-bottom:14px;background:white;">
+      <div style="font-size:22px;margin-bottom:8px;">💕</div>
+      <h3 style="font-style:italic;color:var(--magenta);font-size:18px;margin-bottom:14px;">Want to Support Glow &amp; Give?</h3>
+      <div style="text-align:left;font-size:14px;color:var(--text-dark);line-height:1.7;">
+        <p style="margin-bottom:10px;"><strong>Donate Products:</strong> Gentle cleansers, moisturizers, SPF, lip balm, body lotion, or hygiene essentials</p>
+        <p style="margin-bottom:10px;"><strong>Donate Money:</strong> Every dollar goes directly toward building kits for girls who need them</p>
+        <p><strong>Share the Mission:</strong> Follow <strong style="color:var(--magenta);">@GlowAndGiveByLondyn</strong> and help spread the word</p>
+      </div>
+      <div style="margin-top:14px;font-size:13px;color:var(--magenta);font-weight:600;">📩 @GlowAndGiveByLondyn</div>
+    </div>
+
+    <!-- Impact so far -->
+    <div style="background:white;border-radius:14px;padding:16px;margin-bottom:14px;border:1px solid var(--border);text-align:center;">
+      <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-light);margin-bottom:14px;">Our Impact So Far</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+        <div><div style="font-size:24px;font-weight:700;color:var(--magenta);" id="share-kits">0</div><div style="font-size:11px;color:var(--text-light);">Kits</div></div>
+        <div><div style="font-size:24px;font-weight:700;color:var(--purple);" id="share-girls">0</div><div style="font-size:11px;color:var(--text-light);">Girls</div></div>
+        <div><div style="font-size:24px;font-weight:700;color:var(--blue);" id="share-donations">0</div><div style="font-size:11px;color:var(--text-light);">Products</div></div>
+        <div><div style="font-size:24px;font-weight:700;color:var(--forest);" id="share-drives">0</div><div style="font-size:11px;color:var(--text-light);">Drives</div></div>
+      </div>
+    </div>
+
+    <!-- Closing verse -->
+    <div style="background:linear-gradient(135deg,#880E4F,#C2185B);border-radius:14px;padding:22px 18px;text-align:center;color:white;margin-bottom:14px;">
+      <p style="font-style:italic;font-size:15px;line-height:1.7;opacity:0.95;">"Each of you should use whatever gift you have received to serve others." 💕</p>
+      <div style="font-size:11px;opacity:0.75;margin-top:10px;">1 Peter 4:10 · Glow &amp; Give by Londyn · Summer 2026</div>
+    </div>
+
+    <div class="app-footer">
+      Glow &amp; Give by Londyn 🌸 · Skin Deep with Londyn<br>
+      @GLOWANDGIVEBYLONDYN · SUMMER 2026 · BUILT WITH PURPOSE 💕
+    </div>
+  </div>
+
+</div><!-- end content -->
+
+<script>
+// ============ STORAGE ============
+function save(key, data) {
+  try { localStorage.setItem('gg_' + key, JSON.stringify(data)); } catch(e) {}
+}
+function load(key, fallback) {
+  try {
+    const v = localStorage.getItem('gg_' + key);
+    return v ? JSON.parse(v) : fallback;
+  } catch(e) { return fallback; }
+}
+
+// ============ DATA ============
+let kits = load('kits', []);
+let donations = load('donations', []);
+let drives = load('drives', []);
+let content = load('content', []);
+let stories = load('stories', []);
+let kitExtras = [];
+
+// ============ TABS ============
+function showTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+  updateStats();
+  if (name === 'kits') renderKits();
+  if (name === 'donations') renderDonations();
+  if (name === 'drives') renderDrives();
+  if (name === 'content') renderContent();
+  if (name === 'stories') renderStories();
+  if (name === 'share') updateShareStats();
+}
+
+function showSubTab(name) {
+  document.getElementById('sub-instagram').style.display = name === 'instagram' ? 'block' : 'none';
+  document.getElementById('sub-blog').style.display = name === 'blog' ? 'block' : 'none';
+  document.querySelectorAll('.sub-tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+// ============ STATS ============
+function updateStats() {
+  const totalGirls = kits.reduce((s, k) => s + (parseInt(k.girls) || 0), 0);
+  const totalProducts = donations.reduce((s, d) => s + (d.products ? 1 : 0), 0);
+  const totalMoney = donations.reduce((s, d) => s + (parseFloat(d.money) || 0), 0);
+
+  ['hdr-kits','home-kits','share-kits'].forEach(id => {
+    const el = document.getElementById(id); if(el) el.textContent = kits.length;
+  });
+  ['hdr-girls','home-girls','share-girls'].forEach(id => {
+    const el = document.getElementById(id); if(el) el.textContent = totalGirls;
+  });
+  ['hdr-donations','share-donations'].forEach(id => {
+    const el = document.getElementById(id); if(el) el.textContent = donations.length;
+  });
+  ['hdr-drives','share-drives'].forEach(id => {
+    const el = document.getElementById(id); if(el) el.textContent = drives.length;
+  });
+
+  const hp = document.getElementById('home-products'); if(hp) hp.textContent = totalProducts;
+  const hm = document.getElementById('home-money'); if(hm) hm.textContent = '$' + totalMoney.toFixed(0);
+  const dp = document.getElementById('don-products-count'); if(dp) dp.textContent = totalProducts;
+  const dm = document.getElementById('don-money-total'); if(dm) dm.textContent = '$' + totalMoney.toFixed(0);
+
+  // Upcoming drive
+  const nextDrive = drives.find(d => d.date);
+  const driveBanner = document.getElementById('upcoming-drive-text');
+  if(driveBanner) driveBanner.textContent = nextDrive ? nextDrive.name + (nextDrive.date ? ' — ' + nextDrive.date : '') : 'No drives planned yet. Go to 📋 Drives to add one!';
+
+  // Content due soon
+  const nextContent = content.find(c => c.status !== 'Posted' && c.status !== 'Published');
+  const contentBanner = document.getElementById('content-due-text');
+  if(contentBanner) contentBanner.textContent = nextContent ? nextContent.title || nextContent.topic : 'No content scheduled yet.';
+}
+
+function updateShareStats() {
+  updateStats();
+}
+
+// ============ KIT EXTRAS ============
+function addKitExtra() {
+  const val = document.getElementById('kit-extra').value.trim();
+  if (!val) return;
+  kitExtras.push(val);
+  document.getElementById('kit-extra').value = '';
+  renderKitExtras();
+}
+function renderKitExtras() {
+  const el = document.getElementById('kit-extras-list');
+  el.innerHTML = kitExtras.map((e, i) =>
+    `<span class="tag pink" style="display:inline-block;margin:2px;">${e} <button onclick="removeExtra(${i})" style="background:none;border:none;cursor:pointer;color:#880E4F;">×</button></span>`
+  ).join('');
+}
+function removeExtra(i) { kitExtras.splice(i, 1); renderKitExtras(); }
+
+// ============ LOG KIT ============
+function logKit() {
+  const org = document.getElementById('kit-org').value.trim();
+  if (!org) { alert('Please enter who received this kit.'); return; }
+  const checked = [...document.querySelectorAll('.kit-item:checked')].map(c => c.value);
+  const kit = {
+    id: Date.now(),
+    org,
+    girls: document.getElementById('kit-girls').value || 0,
+    date: document.getElementById('kit-date').value,
+    items: [...checked, ...kitExtras],
+    notes: document.getElementById('kit-notes').value
+  };
+  kits.unshift(kit);
+  save('kits', kits);
+  kitExtras = [];
+  document.getElementById('kit-org').value = '';
+  document.getElementById('kit-girls').value = '';
+  document.getElementById('kit-date').value = '';
+  document.getElementById('kit-notes').value = '';
+  document.querySelectorAll('.kit-item').forEach(c => c.checked = false);
+  renderKitExtras();
+  renderKits();
+  updateStats();
+}
+
+function renderKits() {
+  const el = document.getElementById('kits-list');
+  if (!kits.length) { el.innerHTML = '<div class="empty-state">No kits logged yet. Every package starts here. 💕</div>'; return; }
+  el.innerHTML = kits.map(k => `
+    <div class="log-entry">
+      <button class="delete-btn" onclick="deleteKit(${k.id})">🗑</button>
+      <h5>🎀 ${k.org}</h5>
+      <p>${k.girls ? k.girls + ' girls served' : ''} ${k.date ? '· ' + k.date : ''}</p>
+      ${k.items.length ? `<div class="entry-meta">${k.items.map(i => `<span class="tag pink">${i}</span>`).join('')}</div>` : ''}
+      ${k.notes ? `<p style="margin-top:6px;font-style:italic;">${k.notes}</p>` : ''}
+    </div>
+  `).join('');
+}
+function deleteKit(id) {
+  kits = kits.filter(k => k.id !== id);
+  save('kits', kits);
+  renderKits();
+  updateStats();
+}
+
+// ============ LOG DONATION ============
+function logDonation() {
+  const donor = document.getElementById('don-donor').value.trim();
+  if (!donor) { alert('Please enter donor name.'); return; }
+  const don = {
+    id: Date.now(),
+    donor,
+    type: document.getElementById('don-type').value,
+    products: document.getElementById('don-products').value,
+    money: document.getElementById('don-money').value || 0,
+    date: document.getElementById('don-date').value,
+    notes: document.getElementById('don-notes').value,
+    thankyou: document.getElementById('don-thankyou').checked
+  };
+  donations.unshift(don);
+  save('donations', donations);
+  document.getElementById('don-donor').value = '';
+  document.getElementById('don-type').value = '';
+  document.getElementById('don-products').value = '';
+  document.getElementById('don-money').value = '';
+  document.getElementById('don-date').value = '';
+  document.getElementById('don-notes').value = '';
+  document.getElementById('don-thankyou').checked = false;
+  renderDonations();
+  updateStats();
+}
+
+function renderDonations() {
+  const el = document.getElementById('donations-list');
+  if (!donations.length) { el.innerHTML = '<div class="empty-state">No donations logged yet. Every gift matters. 💕</div>'; return; }
+  el.innerHTML = donations.map(d => `
+    <div class="log-entry">
+      <button class="delete-btn" onclick="deleteDonation(${d.id})">🗑</button>
+      <h5>💝 ${d.donor}</h5>
+      <p>${d.type ? d.type : ''} ${d.date ? '· ' + d.date : ''}</p>
+      ${d.products ? `<p>${d.products}</p>` : ''}
+      ${d.money > 0 ? `<p style="color:var(--forest);font-weight:600;">$${parseFloat(d.money).toFixed(2)}</p>` : ''}
+      ${d.thankyou ? '<span class="tag green">✓ Thank you sent</span>' : ''}
+    </div>
+  `).join('');
+}
+function deleteDonation(id) {
+  donations = donations.filter(d => d.id !== id);
+  save('donations', donations);
+  renderDonations();
+  updateStats();
+}
+
+// ============ LOG DRIVE ============
+function logDrive() {
+  const name = document.getElementById('drive-name').value.trim();
+  if (!name) { alert('Please enter a drive name.'); return; }
+  const drive = {
+    id: Date.now(),
+    season: document.getElementById('drive-season').value,
+    name,
+    partner: document.getElementById('drive-partner').value,
+    goal: document.getElementById('drive-goal').value,
+    date: document.getElementById('drive-date').value,
+    needs: document.getElementById('drive-needs').value
+  };
+  drives.unshift(drive);
+  save('drives', drives);
+  document.getElementById('drive-season').value = '';
+  document.getElementById('drive-name').value = '';
+  document.getElementById('drive-partner').value = '';
+  document.getElementById('drive-goal').value = '';
+  document.getElementById('drive-date').value = '';
+  document.getElementById('drive-needs').value = '';
+  renderDrives();
+  updateStats();
+}
+
+function renderDrives() {
+  const el = document.getElementById('drives-list');
+  if (!drives.length) { el.innerHTML = '<div class="empty-state">No drives planned yet. Add your first one above!</div>'; return; }
+  el.innerHTML = drives.map(d => `
+    <div class="drive-entry">
+      <button class="delete-btn" onclick="deleteDrive(${d.id})">🗑</button>
+      <h5>${d.season ? d.season + ' — ' : ''}${d.name}</h5>
+      ${d.partner ? `<p>Partner: ${d.partner}</p>` : ''}
+      ${d.goal ? `<p>Goal: ${d.goal} kits</p>` : ''}
+      ${d.date ? `<p>Target: ${d.date}</p>` : ''}
+      ${d.needs ? `<p>Needs: ${d.needs}</p>` : ''}
+    </div>
+  `).join('');
+}
+function deleteDrive(id) {
+  drives = drives.filter(d => d.id !== id);
+  save('drives', drives);
+  renderDrives();
+  updateStats();
+}
+
+// ============ LOG CONTENT ============
+function logContent(type) {
+  let item;
+  if (type === 'instagram') {
+    const topic = document.getElementById('ig-topic').value.trim();
+    if (!topic) { alert('Please enter a topic.'); return; }
+    item = {
+      id: Date.now(), type: 'Instagram',
+      title: topic,
+      caption: document.getElementById('ig-caption').value,
+      status: document.getElementById('ig-status').value,
+      hashtags: document.getElementById('ig-hashtags').value
+    };
+    document.getElementById('ig-topic').value = '';
+    document.getElementById('ig-caption').value = '';
+    document.getElementById('ig-hashtags').value = '';
+  } else {
+    const title = document.getElementById('blog-title').value.trim();
+    if (!title) { alert('Please enter a title.'); return; }
+    item = {
+      id: Date.now(), type: 'Blog',
+      title,
+      topic: document.getElementById('blog-topic').value,
+      status: document.getElementById('blog-status').value,
+      date: document.getElementById('blog-date').value
+    };
+    document.getElementById('blog-title').value = '';
+    document.getElementById('blog-topic').value = '';
+    document.getElementById('blog-date').value = '';
+  }
+  content.unshift(item);
+  save('content', content);
+  renderContent();
+  updateStats();
+}
+
+function renderContent() {
+  const el = document.getElementById('content-list');
+  if (!content.length) { el.innerHTML = '<div class="empty-state">No content scheduled yet. Your voice matters. 💕</div>'; return; }
+  el.innerHTML = content.map(c => `
+    <div class="log-entry">
+      <button class="delete-btn" onclick="deleteContent(${c.id})">🗑</button>
+      <h5>${c.type === 'Instagram' ? '📸' : '✍🏾'} ${c.title}</h5>
+      <div class="entry-meta">
+        <span class="tag ${c.type === 'Instagram' ? 'pink' : 'purple'}">${c.type}</span>
+        <span class="tag green">${c.status}</span>
+        ${c.date ? `<span class="tag pink">${c.date}</span>` : ''}
+      </div>
+      ${c.caption ? `<p style="margin-top:6px;">${c.caption}</p>` : ''}
+      ${c.topic ? `<p style="margin-top:6px;">${c.topic}</p>` : ''}
+    </div>
+  `).join('');
+}
+function deleteContent(id) {
+  content = content.filter(c => c.id !== id);
+  save('content', content);
+  renderContent();
+  updateStats();
+}
+
+// ============ LOG STORY ============
+function logStory() {
+  const text = document.getElementById('story-text').value.trim();
+  if (!text) { alert('Please write your story moment.'); return; }
+  const story = {
+    id: Date.now(),
+    text,
+    drive: document.getElementById('story-drive').value,
+    date: document.getElementById('story-date').value
+  };
+  stories.unshift(story);
+  save('stories', stories);
+  document.getElementById('story-text').value = '';
+  document.getElementById('story-drive').value = '';
+  document.getElementById('story-date').value = '';
+  renderStories();
+}
+
+function renderStories() {
+  const el = document.getElementById('stories-list');
+  if (!stories.length) { el.innerHTML = '<div class="empty-state">No stories yet. The first one is coming. 💕</div>'; return; }
+  el.innerHTML = stories.map(s => `
+    <div class="story-entry">
+      <button class="delete-btn" onclick="deleteStory(${s.id})">🗑</button>
+      <div class="story-text">"${s.text}"</div>
+      <div class="story-meta">${s.drive ? s.drive : ''} ${s.date ? '· ' + s.date : ''}</div>
+    </div>
+  `).join('');
+}
+function deleteStory(id) {
+  stories = stories.filter(s => s.id !== id);
+  save('stories', stories);
+  renderStories();
+}
+
+// ============ INIT ============
+updateStats();
+</script>
+</body>
+</html>
